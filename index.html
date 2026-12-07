@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clovis Silva (pedechipa)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav class="language-switch" aria-label="Language">
+      <button id="en-button" class="active" type="button" aria-pressed="true">EN</button>
+      <span>/</span>
+      <button id="pt-button" type="button" aria-pressed="false">PT</button>
+    </nav>
+
+    <header>
+      <h1>Clovis Silva (pedechipa)</h1>
+      <p class="role" data-en="AI & Software Engineering Specialist"
+         data-pt="Especialista em Engenharia de IA e Software">
+        AI &amp; Software Engineering Specialist
+      </p>
+    </header>
+
+    <section>
+      <p data-en="I’ve spent over ten years turning ideas in artificial intelligence and software into practical solutions."
+         data-pt="Há mais de dez anos transformo ideias em inteligência artificial e software em soluções práticas.">
+        I’ve spent over ten years turning ideas in artificial intelligence and software into practical solutions.
+      </p>
+
+      <p data-en="My work has taken me through applied AI, generative AI, computer vision, autonomous driving, fraud prevention, and distributed systems."
+         data-pt="Minha trajetória passa por IA aplicada e generativa, visão computacional, condução autônoma, prevenção a fraudes e sistemas distribuídos.">
+        My work has taken me through applied AI, generative AI, computer vision, autonomous driving, fraud prevention, and distributed systems.
+      </p>
+
+      <p data-en="Today, I also lead technical initiatives and help teams turn complex challenges into useful, production-ready products."
+         data-pt="Hoje, também lidero iniciativas técnicas e ajudo equipes a transformar desafios complexos em produtos úteis e prontos para produção.">
+        Today, I also lead technical initiatives and help teams turn complex challenges into useful, production-ready products.
+      </p>
+
+      <p data-en="Outside of work, I compete in Brazilian Jiu-Jitsu."
+         data-pt="Fora do trabalho, sou competidor de Jiu-Jitsu Brasileiro.">
+        Outside of work, I compete in Brazilian Jiu-Jitsu.
+      </p>
+    </section>
+
+    <footer>
+      <a href="mailto:404clovis@gmail.com">404clovis@gmail.com</a>
+      <a href="https://linkedin.com/in/crofis" target="_blank" rel="noreferrer">LinkedIn</a>
+    </footer>
+  </main>
+
+  <script>
+    const buttons = {
+      en: document.querySelector("#en-button"),
+      pt: document.querySelector("#pt-button")
+    };
+
+    function setLanguage(language) {
+      document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+
+      document.querySelectorAll("[data-en]").forEach((element) => {
+        element.textContent = element.dataset[language];
+      });
+
+      Object.entries(buttons).forEach(([key, button]) => {
+        const isActive = key === language;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive);
+      });
+    }
+
+    buttons.en.addEventListener("click", () => setLanguage("en"));
+    buttons.pt.addEventListener("click", () => setLanguage("pt"));
+  </script>
+</body>
+</html>
