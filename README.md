@@ -37,4 +37,3 @@ http://localhost:8000
 
 - Email: 404clovis@gmail.com
 - LinkedIn: https://linkedin.com/in/crofis
-- WhatsApp: https://wa.me/817091357583
